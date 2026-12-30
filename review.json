@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "STALE",
+    "evidence": [
+      12,
+      14
+    ],
+    "reason": "列表来自第 1 次查询，最近一次是第 2 次。",
+    "at": null,
+    "model": {
+      "valid": true,
+      "focus": "rows",
+      "quote": "我先查北辰，紧接着搜海棠。上面的统计已经是海棠，下面的列表却又跳回了北辰。",
+      "source": "host-copy"
+    },
+    "match": true,
+    "dualReview": true,
+    "action": "人工复核列表与统计两栏。复查过期响应的写入条件"
+  },
+  {
+    "id": "R02",
+    "verdict": "OK",
+    "evidence": [
+      8,
+      12
+    ],
+    "reason": "列表与统计都来自最后一次查询。",
+    "at": null,
+    "model": {
+      "valid": true,
+      "focus": "rows",
+      "quote": "先找北辰，再改查海棠。旧请求最后才回来，我担心列表被覆盖了，能帮忙看一下吗？",
+      "source": "host-copy"
+    },
+    "match": true,
+    "dualReview": false,
+    "action": "核对其他时段，本次快照未见覆盖"
+  },
+  {
+    "id": "R03",
+    "verdict": "HOLD",
+    "evidence": [],
+    "reason": "1R 返回后未记录写入或丢弃",
+    "at": 13,
+    "model": {
+      "valid": true,
+      "focus": "rows",
+      "quote": "从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新。",
+      "source": "host-copy"
+    },
+    "match": true,
+    "dualReview": false,
+    "action": "补齐返回后的写入或丢弃日志"
+  },
+  {
+    "id": "R04",
+    "verdict": "STALE",
+    "evidence": [
+      10,
+      14
+    ],
+    "reason": "统计来自第 1 次查询，最近一次是第 2 次。",
+    "at": null,
+    "model": {
+      "valid": true,
+      "focus": "stats",
+      "quote": "两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。",
+      "source": "host-copy"
+    },
+    "match": true,
+    "dualReview": true,
+    "action": "人工复核列表与统计两栏。复查过期响应的写入条件"
+  },
+  {
+    "id": "R05",
+    "verdict": "STALE",
+    "evidence": [
+      19,
+      21
+    ],
+    "reason": "列表来自第 2 次查询，统计来自第 2 次查询，最近一次是第 3 次。",
+    "at": null,
+    "model": {
+      "valid": true,
+      "focus": "rows",
+      "quote": "我飞快地搜了北辰、海棠、青松。表格和顶部总数看起来很一致，都像是海棠的数据。",
+      "source": "host-copy"
+    },
+    "match": false,
+    "dualReview": true,
+    "action": "人工复核列表与统计两栏。复查过期响应的写入条件"
+  },
+  {
+    "id": "R06",
+    "verdict": "OK",
+    "evidence": [
+      12,
+      14
+    ],
+    "reason": "列表与统计都来自最后一次查询。",
+    "at": null,
+    "model": {
+      "valid": true,
+      "focus": "unclear",
+      "quote": "",
+      "source": "host-copy"
+    },
+    "match": true,
+    "dualReview": false,
+    "action": "请用户说明异常栏目"
+  }
+]

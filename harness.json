@@ -1,0 +1,239 @@
+{
+  "harness": "XHToken/spark-ace-harness",
+  "commit": "c0a82c0daec68be692b8feb52cf0c1d5a4240a30",
+  "host": "replay-host 1.0",
+  "node": "v24.19.0",
+  "digests": {
+    "upstream/task-coach.js": "09188f7c689c3fcb27b226716c213d0d6d929be45cdabd555dd5ba1625ae067f",
+    "upstream/error-loop.js": "c59839273d527701d11047bd44836a4f4717e52cb99564f96a7540f8a87bc400"
+  },
+  "stages": [
+    {
+      "name": "start",
+      "blocked": [
+        "input.json",
+        "model.json",
+        "review.json",
+        "handoff.md"
+      ],
+      "card": "<task_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (missing), handoff.md (missing)\nInputs read: 0/2 (unread: input.json, model.json)\nExisting files: unchanged\n</task_state>"
+    },
+    {
+      "name": "inputs_read",
+      "blocked": [
+        "review.json",
+        "handoff.md"
+      ],
+      "card": "<task_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (missing), handoff.md (missing)\nInputs read: 2/2\nExisting files: unchanged\n</task_state>"
+    },
+    {
+      "name": "partial_hand_in",
+      "blocked": [
+        "handoff.md"
+      ],
+      "card": "<task_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (created, pending publication), handoff.md (missing)\nInputs read: 2/2\nExisting files: unchanged\n</task_state>"
+    },
+    {
+      "name": "complete",
+      "blocked": [],
+      "card": "<task_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (created, pending publication), handoff.md (created, pending publication)\nInputs read: 2/2\nExisting files: unchanged\n</task_state>"
+    }
+  ],
+  "checked": {
+    "verified": 6,
+    "counts": {
+      "OK": 2,
+      "STALE": 3,
+      "HOLD": 1
+    }
+  },
+  "swappedRejected": true,
+  "spark": {
+    "count": 6,
+    "quoteAndSchemaValid": 6,
+    "correctWithQuoteCheck": 5,
+    "quoteSource": "host-copy"
+  },
+  "hashes": {
+    "input.json": "bf7e23855a6fb888cce17b5818a49292c57b8d5205d14a951b0c745e382d2b5e",
+    "model.json": "74327448707fc312341c8dc627d5ebf47297413b27cf450c0354360778c1e5d0",
+    "review.json": "0f2105259d1bf41b3bf162484da3cc36090d94baccdddfa3d839310ce92bf3e6",
+    "handoff.md": "98b21710a9de68dbf6bb127bfad594bfdfe1179804d4a89f0b70f549af7c01a7"
+  },
+  "comparison": {
+    "baseline": {
+      "total": 6,
+      "correct": 2,
+      "accepted": 1,
+      "details": [
+        {
+          "id": "R01",
+          "focus": "stats",
+          "expected": "rows",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "R02",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": false
+        },
+        {
+          "id": "R03",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "R04",
+          "focus": "rows",
+          "expected": "stats",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "R05",
+          "focus": "rows",
+          "expected": "both",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "R06",
+          "focus": "rows",
+          "expected": "unclear",
+          "categoryMatch": false,
+          "passed": false
+        }
+      ]
+    },
+    "revised": {
+      "total": 6,
+      "correct": 5,
+      "accepted": 5,
+      "details": [
+        {
+          "id": "R01",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "R02",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "R03",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "R04",
+          "focus": "stats",
+          "expected": "stats",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "R05",
+          "focus": "rows",
+          "expected": "both",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "R06",
+          "focus": "unclear",
+          "expected": "unclear",
+          "categoryMatch": true,
+          "passed": true
+        }
+      ]
+    },
+    "holdout": {
+      "total": 8,
+      "correct": 5,
+      "accepted": 5,
+      "details": [
+        {
+          "id": "T01",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "T02",
+          "focus": "stats",
+          "expected": "stats",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "T03",
+          "focus": "unclear",
+          "expected": "unclear",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "T04",
+          "focus": "rows",
+          "expected": "both",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "T05",
+          "focus": "stats",
+          "expected": "stats",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "T06",
+          "focus": "rows",
+          "expected": "rows",
+          "categoryMatch": true,
+          "passed": true
+        },
+        {
+          "id": "T07",
+          "focus": "rows",
+          "expected": "both",
+          "categoryMatch": false,
+          "passed": false
+        },
+        {
+          "id": "T08",
+          "focus": "rows",
+          "expected": "unclear",
+          "categoryMatch": false,
+          "passed": false
+        }
+      ]
+    }
+  },
+  "reviewRule": {
+    "postHoc": true,
+    "flagged": [
+      "R01",
+      "R04",
+      "R05",
+      "T01",
+      "T02",
+      "T04",
+      "T07"
+    ],
+    "scope": "Keyword reminder only. Never changes the model score."
+  }
+}

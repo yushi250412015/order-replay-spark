@@ -1,0 +1,538 @@
+[
+  {
+    "id": "R01",
+    "ticket": "我先查北辰，紧接着搜海棠。上面的统计已经是海棠，下面的列表却又跳回了北辰。",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "北辰"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 8,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 9,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 10,
+        "op": "apply",
+        "req": "1S"
+      },
+      {
+        "n": 11,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 12,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 13,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 14,
+        "op": "apply",
+        "req": "1R"
+      },
+      {
+        "n": 15,
+        "op": "snapshot"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "ticket": "先找北辰，再改查海棠。旧请求最后才回来，我担心列表被覆盖了，能帮忙看一下吗？",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "北辰"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 8,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 9,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 10,
+        "op": "drop",
+        "req": "1S"
+      },
+      {
+        "n": 11,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 12,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 13,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 14,
+        "op": "drop",
+        "req": "1R"
+      },
+      {
+        "n": 15,
+        "op": "snapshot"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "ticket": "从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新。",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "北辰"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 8,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 9,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 10,
+        "op": "apply",
+        "req": "1S"
+      },
+      {
+        "n": 11,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 12,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 13,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 14,
+        "op": "snapshot"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "ticket": "两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 8,
+        "op": "apply",
+        "req": "1R"
+      },
+      {
+        "n": 9,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 10,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 11,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 12,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 13,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 14,
+        "op": "apply",
+        "req": "1S"
+      },
+      {
+        "n": 15,
+        "op": "snapshot"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "ticket": "我飞快地搜了北辰、海棠、青松。表格和顶部总数看起来很一致，都像是海棠的数据。",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "北辰"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "search",
+        "q": "青松"
+      },
+      {
+        "n": 8,
+        "op": "request",
+        "req": "3R",
+        "lane": "rows"
+      },
+      {
+        "n": 9,
+        "op": "request",
+        "req": "3S",
+        "lane": "stats"
+      },
+      {
+        "n": 10,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 11,
+        "op": "apply",
+        "req": "1R"
+      },
+      {
+        "n": 12,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 13,
+        "op": "apply",
+        "req": "1S"
+      },
+      {
+        "n": 14,
+        "op": "arrive",
+        "req": "3S"
+      },
+      {
+        "n": 15,
+        "op": "apply",
+        "req": "3S"
+      },
+      {
+        "n": 16,
+        "op": "arrive",
+        "req": "3R"
+      },
+      {
+        "n": 17,
+        "op": "apply",
+        "req": "3R"
+      },
+      {
+        "n": 18,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 19,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 20,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 21,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 22,
+        "op": "snapshot"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "ticket": "这页刚才好像不太对，记不清搜的内容了。",
+    "events": [
+      {
+        "n": 1,
+        "op": "search",
+        "q": "北辰"
+      },
+      {
+        "n": 2,
+        "op": "request",
+        "req": "1R",
+        "lane": "rows"
+      },
+      {
+        "n": 3,
+        "op": "request",
+        "req": "1S",
+        "lane": "stats"
+      },
+      {
+        "n": 4,
+        "op": "search",
+        "q": "海棠"
+      },
+      {
+        "n": 5,
+        "op": "request",
+        "req": "2R",
+        "lane": "rows"
+      },
+      {
+        "n": 6,
+        "op": "request",
+        "req": "2S",
+        "lane": "stats"
+      },
+      {
+        "n": 7,
+        "op": "arrive",
+        "req": "1R"
+      },
+      {
+        "n": 8,
+        "op": "apply",
+        "req": "1R"
+      },
+      {
+        "n": 9,
+        "op": "arrive",
+        "req": "1S"
+      },
+      {
+        "n": 10,
+        "op": "apply",
+        "req": "1S"
+      },
+      {
+        "n": 11,
+        "op": "arrive",
+        "req": "2S"
+      },
+      {
+        "n": 12,
+        "op": "apply",
+        "req": "2S"
+      },
+      {
+        "n": 13,
+        "op": "arrive",
+        "req": "2R"
+      },
+      {
+        "n": 14,
+        "op": "apply",
+        "req": "2R"
+      },
+      {
+        "n": 15,
+        "op": "snapshot"
+      }
+    ]
+  }
+]

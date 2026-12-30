@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>订单查询回放台 · 本地复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Microsoft YaHei UI','PingFang SC',sans-serif;color:#172d44;background:#f3f6f9}
+header{background:#122d46;color:#fff}header>div,main,footer{max-width:1250px;margin:auto;padding:0 30px}header>div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{min-height:74px;padding-block:12px}h1{font-size:21px;letter-spacing:1.2px;margin:0}h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:14px}small,.small,footer{font-size:13px;color:#586d80}header small{color:#c0d4e7}button,.button{font:inherit;font-size:14px;color:#154163;padding:7px 14px;cursor:pointer;border:1px solid #c6d5e2;background:#fff;border-radius:8px;transition:background .15s}button:hover,.button:hover{background:#e1efff}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,.button:focus-within{outline:3px solid #f3b33c}.primary{background:#155db7;color:white;border-color:#155db7}.primary:hover{background:#124e9a}.push{margin-left:auto}main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;padding-top:24px}aside,article,details{border:1px solid #dce4ec;border-radius:14px;background:white}aside{align-self:start;overflow:hidden}aside>div:first-child{padding:16px 18px;border-bottom:1px solid #e3eaf0}nav button{border:0;border-radius:0;display:block;text-align:left;padding:13px 16px;border-left:4px solid transparent;width:100%;color:inherit}nav button+button{border-top:1px solid #e8eef4}nav button.on{background:#eaf3ff;border-left-color:#1467cd}nav b{font-size:15px;display:block;margin-top:4px;word-break:break-word}aside>p{padding:15px 18px;background:#f8fafc}article{padding:20px 24px;min-width:0}article+article,details{margin-top:16px}.tag{padding:3px 9px;border-radius:6px;font-weight:600;display:inline-flex;font-size:13px;align-items:center;background:#e7f1fd;color:#245282}.STALE{color:#9d3e1e;background:#ffede4}.HOLD{color:#805507;background:#fff2ce}.OK{color:#056857;background:#def6ed}#ticket{margin:12px 0 6px;font-size:16px;color:#243f5a;overflow-wrap:anywhere}#focus{overflow-wrap:anywhere}#summary{border-top:1px solid #e6edf4;padding:14px 0 0;margin:15px 0 0;font-size:16px;font-weight:600}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.lane{border:1px solid #dde5ef;border-top:3px solid #227667;border-radius:10px;padding:12px 15px;background:#f8fcfb}.lane.old{border-top-color:#c86131;background:#fff9f5}.lane.wait{border-top-color:#86a1bd;background:#f5f8fc}.lane b{display:block;font-size:20px;margin:4px 0 2px;overflow-wrap:anywhere}.lane small{display:block;overflow-wrap:anywhere}#slider{accent-color:#155db7;min-width:90px;flex:1}#where,.number{font:600 13px/1.5 Consolas,monospace;color:#526f8c}.scroll{max-height:290px;overflow:auto;margin-top:12px;border:1px solid #e2e8ef;border-radius:10px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}td,th{padding:6px 12px;border-bottom:1px solid #e9eef4}th{background:#f2f6fa;color:#48627b;position:sticky;top:0;z-index:1}tr.active{background:#e3effd}tr.key{font-weight:600}td:first-child button{padding:0 7px;font:13px/1.6 Consolas,monospace;background:transparent;border:1px solid #cedce9}tr.key td:first-child button{background:#174f88;color:white}tr.future{color:#7b8999}details{padding:14px 22px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0 0}footer{padding-block:18px 30px}#msg{color:#9c380c}#msg:empty{display:none}.subtle{border-color:#5a788f;background:transparent;color:white}.subtle:hover{background:#2c4d65}.button input{position:absolute;width:1px;height:1px;opacity:0}#sim[aria-pressed=true]{background:#fff2d8;border-color:#bc8d3e;color:#744603}section{min-width:0}#goal{overflow-wrap:anywhere}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:14px;gap:12px}header>div,footer{padding-inline:15px}nav{display:flex;overflow-x:auto}nav button{min-width:190px}nav button+button{border-top:0}aside>p{display:none}aside>div:first-child{padding:8px 15px}article{padding:15px}.row{gap:7px}.lane{padding:10px}.lane b{font-size:17px}header .push{margin-left:0}header small{display:none}.lanes{gap:7px}td,th{padding:6px 8px}}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:12px}.compare>div{background:#f1f5fa;border-radius:9px;padding:14px}.compare pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#244460;margin-bottom:0}#human{color:#126955}
+</style></head><body>
+<header><div><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1061b8"/><path d="M9 10h17M9 17h8M9 24h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="m20 23 3 3 6-9" stroke="#6be6c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>订单查询回放台</h1><small>本地复核　/　文件不上传</small>
+<label class="button subtle push">导入 JSON<input id="file" type="file" accept=".json,application/json"></label><button id="reset" class="subtle">恢复样例</button><button id="save">导出复核单</button></div></header>
+<main><aside><div class="row"><h3 id="setName">虚构工单</h3><small class="push" id="count"></small></div><nav id="nav" aria-label="工单"></nav><p class="small">先比 R01 和 R02。两次返回顺序完全一样，最后一次处理动作却不同。<br><br>再看 R04。即使搜索词没变，两次查询也要分开追踪。</p></aside>
+<section><article><p id="msg" role="alert"></p><div class="row"><h2 id="heading"></h2><span id="status" class="tag"></span><small class="push" id="mode"></small></div><p id="ticket"></p><p class="small" id="focus"></p><p id="summary" aria-live="polite"></p><div class="small" id="nextStep"></div></article>
+<details id="inspection"><summary>查看 Spark 两轮原始回答与复核依据</summary><div class="compare"><div><h3>首轮 · 归类并摘录</h3><pre id="oldAnswer"></pre></div><div><h3>第二轮 · 只选异常栏目</h3><pre id="newAnswer"></pre></div></div><p id="why"></p><p id="human"></p><p class="small">只给模型看虚构工单原话。回放程序另行检查日志，模拟操作不会改变模型答案。</p></details>
+<article><div class="row"><h2>逐行回放</h2><small id="goal"></small><button id="sim" class="push" aria-pressed="false">模拟丢弃过期响应</button></div>
+<div class="lanes"><div class="lane" id="rows"></div><div class="lane" id="stats"></div></div>
+<div class="row"><button id="play" class="primary">播放</button><button id="back" aria-label="上一步">‹</button><input id="slider" type="range" min="0" max="1" value="1" aria-label="当前行"><button id="forward" aria-label="下一步">›</button><span id="where"></span></div>
+<div class="scroll" id="scroller"><table><thead><tr><th>行号</th><th>动作</th><th>请求</th><th>所属查询</th><th>处理结果</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="small" style="margin-top:10px" id="note"></p></article>
+<details><summary>为什么不能只看返回时间？</summary><p>响应返回后，页面可能等一段时间才写入，也可能直接丢弃。回放会追踪每个请求的实际写入。点击深色行号，可以查看最后一次写入当时的两个栏目。</p><p id="numbers"></p><button id="counter" style="margin-top:10px">试一个先返回、后写入的反例</button></details>
+<details><summary>输入格式与判断边界</summary><p>导入 UTF-8 JSON 数组，每张工单含唯一 id、原话 ticket 和 events。事件 n 从 1 连续递增。每次 search 提供 q，接着各发一个 request，含唯一 req 和 lane（rows 或 stats）。每个请求对应一次 arrive，随后一次 apply 或 drop，三者均带 req。最后一行为 snapshot。只接受规定字段。</p><p>日志不完整就转人工。结果只反映这次快照的数据来源，无法证明后端数据对错。模拟只改变过期写入，不会补全缺失记录。导入文件不会发给模型。最多 100 张工单，每单 500 个事件，文件上限 2 MiB。</p></details>
+</section></main><footer id="footer"></footer>
+<script>'use strict';
+// Strict two-lane replay for a single trace, with no network operations.
+function replay(events) {
+  const frames=[], requests=new Map(), searches=[], last={rows:null,stats:null};
+  const hold=(reason,n)=>({verdict:'HOLD', evidence:[], reason, at:n, frames,searches,last:{...last}});
+  const text=v=>typeof v==='string' && v.trim().length>0;
+  const lanes=['rows','stats'];
+  const keys={search:'n,op,q',request:'lane,n,op,req',arrive:'n,op,req',apply:'n,op,req',drop:'n,op,req',snapshot:'n,op'};
+  if(!Array.isArray(events)||!events.length) return hold('没有事件',0);
+  for (const [i,e] of events.entries()) {
+    if (!e || Array.isArray(e)||typeof e!=='object'||e.n!==i+1) return hold('事件行号不连续或行格式不正确',i+1);
+    const {op,req,n}=e;
+    if(typeof op!=='string'||!Object.hasOwn(keys,op)||Object.keys(e).sort().join(',')!==keys[op]||
+       (op!=='snapshot'&&op!=='search'&&!text(req))) return hold('事件类型或字段不符合日志约定',n);
+    let item=null;
+    if(op==='search') {
+      if(!text(e.q)) return hold('查询词为空',n);
+      searches.push({id:searches.length+1,q:e.q,n,lanes:new Set()});
+    } else if (op==='snapshot') {
+      if(i!==events.length-1) return hold('快照后还有事件',n);
+    } else if(op==='request') {
+      const cur=searches.at(-1);
+      if(!cur||!text(req)||requests.has(req)||!lanes.includes(e.lane)||cur.lanes.has(e.lane))
+        return hold('请求编号重复、无对应查询或请求类型错误',n);
+      cur.lanes.add(e.lane);
+      item={id:cur.id,q:cur.q,lane:e.lane,req,request:n,phase:'request'};
+      requests.set(req,item);
+    } else {
+      item=requests.get(req);
+      if(!item) return hold('事件无法对应到已发出的请求',n);
+      if(op==='arrive'&&item.phase==='request') item.arrive=n;
+      else if((op==='apply'||op==='drop')&&item.phase==='arrive') {
+        item[op]=n;
+        if(op==='apply') last[item.lane]={...item,phase:op};
+      } else return hold('同一请求的返回、写入或丢弃顺序不合法',n);
+      item.phase=op;
+    }
+    frames.push({n,op,item:item?{...item}:null,cur:searches.length,q:searches.at(-1)?.q,rows:last.rows,stats:last.stats});
+  }
+  if(events.at(-1).op!=='snapshot') return hold('缺少最后的界面快照',events.length+1);
+  if(!searches.length) return hold('缺少查询记录',1);
+  for(const s of searches) if(s.lanes.size!==2) return hold('第 '+s.id+' 次查询未记录完整的两条请求',s.n);
+  for(const r of requests.values()) {
+    if(r.phase==='request') return hold(r.req+' 缺少返回记录',r.request);
+    if(r.phase==='arrive') return hold(r.req+' 返回后未记录写入或丢弃',r.arrive);
+  }
+  if(!last.rows||!last.stats) return hold('有栏目从未写入，当前来源未知',events.length);
+  const stale=lanes.filter(l=>last[l].id!==searches.length);
+  const reason=stale.length ? stale.map(l=>(l==='rows'?'列表':'统计')+'来自第 '+last[l].id+' 次查询').join('，')+'，最近一次是第 '+searches.length+' 次。':'列表与统计都来自最后一次查询。';
+  return {verdict:stale.length?'STALE':'OK',evidence:lanes.map(k=>last[k].apply).sort((a,b)=>a-b),reason,at:null,frames,searches,last:{...last}};
+}
+function conclusions(cases) {
+  const ids=new Set();
+  if(!Array.isArray(cases)||!cases.length)throw Error('需要非空的工单数组');
+  return cases.map(({id,events})=>{
+    if(typeof id!=='string'||!id.trim()||ids.has(id))throw Error('工单编号为空或重复');
+    ids.add(id);
+    const {verdict,evidence}=replay(events);
+    return {id,verdict,evidence};
+  });
+}
+if(typeof module!=='undefined') module.exports={replay,conclusions};
+</script>
+<script>const demo={"cases":[{"id":"R01","ticket":"我先查北辰，紧接着搜海棠。上面的统计已经是海棠，下面的列表却又跳回了北辰。","events":[{"n":1,"op":"search","q":"北辰"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"2R"},{"n":8,"op":"apply","req":"2R"},{"n":9,"op":"arrive","req":"1S"},{"n":10,"op":"apply","req":"1S"},{"n":11,"op":"arrive","req":"2S"},{"n":12,"op":"apply","req":"2S"},{"n":13,"op":"arrive","req":"1R"},{"n":14,"op":"apply","req":"1R"},{"n":15,"op":"snapshot"}]},{"id":"R02","ticket":"先找北辰，再改查海棠。旧请求最后才回来，我担心列表被覆盖了，能帮忙看一下吗？","events":[{"n":1,"op":"search","q":"北辰"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"2R"},{"n":8,"op":"apply","req":"2R"},{"n":9,"op":"arrive","req":"1S"},{"n":10,"op":"drop","req":"1S"},{"n":11,"op":"arrive","req":"2S"},{"n":12,"op":"apply","req":"2S"},{"n":13,"op":"arrive","req":"1R"},{"n":14,"op":"drop","req":"1R"},{"n":15,"op":"snapshot"}]},{"id":"R03","ticket":"从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新。","events":[{"n":1,"op":"search","q":"北辰"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"2R"},{"n":8,"op":"apply","req":"2R"},{"n":9,"op":"arrive","req":"1S"},{"n":10,"op":"apply","req":"1S"},{"n":11,"op":"arrive","req":"2S"},{"n":12,"op":"apply","req":"2S"},{"n":13,"op":"arrive","req":"1R"},{"n":14,"op":"snapshot"}]},{"id":"R04","ticket":"两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。","events":[{"n":1,"op":"search","q":"海棠"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"1R"},{"n":8,"op":"apply","req":"1R"},{"n":9,"op":"arrive","req":"2R"},{"n":10,"op":"apply","req":"2R"},{"n":11,"op":"arrive","req":"2S"},{"n":12,"op":"apply","req":"2S"},{"n":13,"op":"arrive","req":"1S"},{"n":14,"op":"apply","req":"1S"},{"n":15,"op":"snapshot"}]},{"id":"R05","ticket":"我飞快地搜了北辰、海棠、青松。表格和顶部总数看起来很一致，都像是海棠的数据。","events":[{"n":1,"op":"search","q":"北辰"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"search","q":"青松"},{"n":8,"op":"request","req":"3R","lane":"rows"},{"n":9,"op":"request","req":"3S","lane":"stats"},{"n":10,"op":"arrive","req":"1R"},{"n":11,"op":"apply","req":"1R"},{"n":12,"op":"arrive","req":"1S"},{"n":13,"op":"apply","req":"1S"},{"n":14,"op":"arrive","req":"3S"},{"n":15,"op":"apply","req":"3S"},{"n":16,"op":"arrive","req":"3R"},{"n":17,"op":"apply","req":"3R"},{"n":18,"op":"arrive","req":"2R"},{"n":19,"op":"apply","req":"2R"},{"n":20,"op":"arrive","req":"2S"},{"n":21,"op":"apply","req":"2S"},{"n":22,"op":"snapshot"}]},{"id":"R06","ticket":"这页刚才好像不太对，记不清搜的内容了。","events":[{"n":1,"op":"search","q":"北辰"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"1R"},{"n":8,"op":"apply","req":"1R"},{"n":9,"op":"arrive","req":"1S"},{"n":10,"op":"apply","req":"1S"},{"n":11,"op":"arrive","req":"2S"},{"n":12,"op":"apply","req":"2S"},{"n":13,"op":"arrive","req":"2R"},{"n":14,"op":"apply","req":"2R"},{"n":15,"op":"snapshot"}]}],"review":[{"id":"R01","verdict":"STALE","evidence":[12,14],"reason":"列表来自第 1 次查询，最近一次是第 2 次。","at":null,"model":{"valid":true,"focus":"rows","quote":"我先查北辰，紧接着搜海棠。上面的统计已经是海棠，下面的列表却又跳回了北辰。","source":"host-copy"},"match":true,"dualReview":true,"action":"人工复核列表与统计两栏。复查过期响应的写入条件"},{"id":"R02","verdict":"OK","evidence":[8,12],"reason":"列表与统计都来自最后一次查询。","at":null,"model":{"valid":true,"focus":"rows","quote":"先找北辰，再改查海棠。旧请求最后才回来，我担心列表被覆盖了，能帮忙看一下吗？","source":"host-copy"},"match":true,"dualReview":false,"action":"核对其他时段，本次快照未见覆盖"},{"id":"R03","verdict":"HOLD","evidence":[],"reason":"1R 返回后未记录写入或丢弃","at":13,"model":{"valid":true,"focus":"rows","quote":"从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新。","source":"host-copy"},"match":true,"dualReview":false,"action":"补齐返回后的写入或丢弃日志"},{"id":"R04","verdict":"STALE","evidence":[10,14],"reason":"统计来自第 1 次查询，最近一次是第 2 次。","at":null,"model":{"valid":true,"focus":"stats","quote":"两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。","source":"host-copy"},"match":true,"dualReview":true,"action":"人工复核列表与统计两栏。复查过期响应的写入条件"},{"id":"R05","verdict":"STALE","evidence":[19,21],"reason":"列表来自第 2 次查询，统计来自第 2 次查询，最近一次是第 3 次。","at":null,"model":{"valid":true,"focus":"rows","quote":"我飞快地搜了北辰、海棠、青松。表格和顶部总数看起来很一致，都像是海棠的数据。","source":"host-copy"},"match":false,"dualReview":true,"action":"人工复核列表与统计两栏。复查过期响应的写入条件"},{"id":"R06","verdict":"OK","evidence":[12,14],"reason":"列表与统计都来自最后一次查询。","at":null,"model":{"valid":true,"focus":"unclear","quote":"","source":"host-copy"},"match":true,"dualReview":false,"action":"请用户说明异常栏目"}],"audit":{"samples":{"verified":6,"counts":{"OK":2,"STALE":3,"HOLD":1}},"groups":{"raw":{"cases":720,"OK":80,"STALE":640,"HOLD":0},"guarded":{"cases":720,"OK":720,"STALE":0,"HOLD":0},"oneLineDeleted":{"cases":15840,"OK":0,"STALE":0,"HOLD":15840},"interleaved":{"cases":2520,"OK":630,"STALE":1890,"HOLD":0}},"rawStaleBreakdown":{"rowsOnly":160,"statsOnly":160,"both":320},"deletionPositions":22,"trialsPerDeletionPosition":720,"arrivalWinnerDiff":1400,"arrivalVerdictDiff":700,"totalIncludingSamples":19806,"crossCheck":{"verified":19806,"verdictOrEvidenceMismatches":0},"negativeChecks":{"rejected":10,"cases":["swapEvidenceBetweenCases","duplicateId","missingCase","arrivalLinesInsteadOfApply","reversedEvidence","evidenceOnHold","boolAsLine","floatAsLine","wrongVerdict","unknownId"]},"note":"Synthetic traces only. Arrival differences compare last arrivals to final writes per lane. Counts are not field frequencies."},"harness":{"harness":"XHToken/spark-ace-harness","commit":"c0a82c0daec68be692b8feb52cf0c1d5a4240a30","host":"replay-host 1.0","node":"v24.19.0","digests":{"upstream/task-coach.js":"09188f7c689c3fcb27b226716c213d0d6d929be45cdabd555dd5ba1625ae067f","upstream/error-loop.js":"c59839273d527701d11047bd44836a4f4717e52cb99564f96a7540f8a87bc400"},"stages":[{"name":"start","blocked":["input.json","model.json","review.json","handoff.md"],"card":"\u003ctask_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (missing), handoff.md (missing)\nInputs read: 0/2 (unread: input.json, model.json)\nExisting files: unchanged\n\u003c/task_state>"},{"name":"inputs_read","blocked":["review.json","handoff.md"],"card":"\u003ctask_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (missing), handoff.md (missing)\nInputs read: 2/2\nExisting files: unchanged\n\u003c/task_state>"},{"name":"partial_hand_in","blocked":["handoff.md"],"card":"\u003ctask_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (created, pending publication), handoff.md (missing)\nInputs read: 2/2\nExisting files: unchanged\n\u003c/task_state>"},{"name":"complete","blocked":[],"card":"\u003ctask_state>\nGoal: 核对 input.json 和 model.json 后输出 review.json 和 handoff.md 。仅限本地复核。\nDeliverables: review.json (created, pending publication), handoff.md (created, pending publication)\nInputs read: 2/2\nExisting files: unchanged\n\u003c/task_state>"}],"checked":{"verified":6,"counts":{"OK":2,"STALE":3,"HOLD":1}},"swappedRejected":true,"spark":{"count":6,"quoteAndSchemaValid":6,"correctWithQuoteCheck":5,"quoteSource":"host-copy"},"hashes":{"input.json":"bf7e23855a6fb888cce17b5818a49292c57b8d5205d14a951b0c745e382d2b5e","model.json":"74327448707fc312341c8dc627d5ebf47297413b27cf450c0354360778c1e5d0","review.json":"0f2105259d1bf41b3bf162484da3cc36090d94baccdddfa3d839310ce92bf3e6","handoff.md":"98b21710a9de68dbf6bb127bfad594bfdfe1179804d4a89f0b70f549af7c01a7"},"comparison":{"baseline":{"total":6,"correct":2,"accepted":1,"details":[{"id":"R01","focus":"stats","expected":"rows","categoryMatch":false,"passed":false},{"id":"R02","focus":"rows","expected":"rows","categoryMatch":true,"passed":false},{"id":"R03","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"R04","focus":"rows","expected":"stats","categoryMatch":false,"passed":false},{"id":"R05","focus":"rows","expected":"both","categoryMatch":false,"passed":false},{"id":"R06","focus":"rows","expected":"unclear","categoryMatch":false,"passed":false}]},"revised":{"total":6,"correct":5,"accepted":5,"details":[{"id":"R01","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"R02","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"R03","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"R04","focus":"stats","expected":"stats","categoryMatch":true,"passed":true},{"id":"R05","focus":"rows","expected":"both","categoryMatch":false,"passed":false},{"id":"R06","focus":"unclear","expected":"unclear","categoryMatch":true,"passed":true}]},"holdout":{"total":8,"correct":5,"accepted":5,"details":[{"id":"T01","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"T02","focus":"stats","expected":"stats","categoryMatch":true,"passed":true},{"id":"T03","focus":"unclear","expected":"unclear","categoryMatch":true,"passed":true},{"id":"T04","focus":"rows","expected":"both","categoryMatch":false,"passed":false},{"id":"T05","focus":"stats","expected":"stats","categoryMatch":true,"passed":true},{"id":"T06","focus":"rows","expected":"rows","categoryMatch":true,"passed":true},{"id":"T07","focus":"rows","expected":"both","categoryMatch":false,"passed":false},{"id":"T08","focus":"rows","expected":"unclear","categoryMatch":false,"passed":false}]}},"reviewRule":{"postHoc":true,"flagged":["R01","R04","R05","T01","T02","T04","T07"],"scope":"Keyword reminder only. Never changes the model score."}},"counter":{"id":"X01","ticket":"两次搜海棠。新列表最后返回，旧列表先返回却在最后才写入。只看返回会判断正常。","events":[{"n":1,"op":"search","q":"海棠"},{"n":2,"op":"request","req":"1R","lane":"rows"},{"n":3,"op":"request","req":"1S","lane":"stats"},{"n":4,"op":"search","q":"海棠"},{"n":5,"op":"request","req":"2R","lane":"rows"},{"n":6,"op":"request","req":"2S","lane":"stats"},{"n":7,"op":"arrive","req":"1S"},{"n":8,"op":"apply","req":"1S"},{"n":9,"op":"arrive","req":"1R"},{"n":10,"op":"arrive","req":"2R"},{"n":11,"op":"apply","req":"2R"},{"n":12,"op":"arrive","req":"2S"},{"n":13,"op":"apply","req":"2S"},{"n":14,"op":"apply","req":"1R"},{"op":"snapshot","n":15}]},"responses":[["{\"focus\":\"stats\",\"quote\":\"上面的统计已经是海棠，下面的列表却又跳回了北辰\"}","{\"异常栏目\": \"列表\"}"],["{\"focus\":\"rows\",\"quote\":\"\"}","{\"异常栏目\": \"列表\"}"],["{\"focus\":\"rows\",\"quote\":\"从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新\"}","{\"异常栏目\": \"列表\"}"],["{\n  \"focus\": \"rows\",\n  \"quote\": \"两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。\"\n}","{\n  \"异常栏目\": \"统计\"\n}"],["{\n  \"focus\": \"rows\",\n  \"quote\": \"表格和顶部总数看起来很一致，都像是海棠的数据\"\n}","{\"异常栏目\": \"列表\"}"],["{\n  \"focus\": \"rows\",\n  \"quote\": \"\"\n}","{\"异常栏目\": \"不明\"}"]],"manual":{"id":"R01","scope":"参赛者根据关键事件核对原始快照的两个栏目。仅核对这一例。","checkedLines":[8,12,13,14],"rows":"北辰","stats":"海棠","lastWrites":[12,14]}};</script>
+<script>'use strict';
+const $=x=>document.getElementById(x);
+const labels={STALE:'旧结果覆盖',OK:'两栏均为最新',HOLD:'证据不足'};
+const briefs=['列表回到了上次搜索','最后返回，未写入','返回之后发生了什么','相同关键词，两次查询','两栏一致，仍然过期','描述含糊，待补充'];
+const terms={rows:'列表',stats:'统计',both:'两栏',unclear:'未指明'};
+const verbs={search:'开始查询',request:'发出请求',arrive:'收到响应',apply:'写入界面',drop:'丢弃响应',snapshot:'读取快照'};
+const el=(type,content='',style='')=>{const n=document.createElement(type);n.textContent=content;n.className=style;return n};
+let cases=demo.cases,mode='demo',idx=0,sim=false,timer=null,raw,r,events,pos,buttons=[];
+function tested(t){
+  if(!Array.isArray(t)||t.length<1||t.length>100||t.some(x=>!x||typeof x.id!=='string'||x.id.length>60||typeof x.ticket!=='string'||x.ticket.length>2000||!Array.isArray(x.events)||x.events.length>500||
+    x.events.some(e=>!e||typeof e!=='object'||Object.values(e).some(v=>!['number','string'].includes(typeof v)||String(v).length>150))))throw Error('请核对工单、字段与大小限制。');
+  conclusions(t);return t;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function choose(i,s=false){
+  stop();idx=i;const c=cases[i];raw=replay(c.events);
+  sim=s&&raw.verdict!=='HOLD';
+  events=c.events.map((e,j)=>sim&&e.op==='apply'&&raw.frames[j].item.id!==raw.frames[j].cur?{...e,op:'drop'}:e);
+  r=replay(events);buttons.forEach((b,k)=>{b.className=k===i?'on':'';b.setAttribute('aria-pressed',k===i)});
+  $('sim').disabled=raw.verdict==='HOLD';
+  $('sim').setAttribute('aria-pressed',String(sim));$('sim').textContent=sim?'返回原始日志':'模拟丢弃过期响应';
+  $('mode').textContent=sim?'模拟结果 · 原始数据未改动':'原始日志 · 最终快照';
+  $('heading').textContent=c.id;
+  $('ticket').textContent=c.ticket;
+  $('status').className='tag '+r.verdict;$('status').textContent=labels[r.verdict];
+  $('summary').textContent=r.reason+(r.verdict==='HOLD'?'。暂不判定。':'');
+  const a=mode==='demo'?demo.review[i]:null;
+  $('inspection').hidden=!a;
+  $('oldAnswer').textContent=a?demo.responses[i][0]:'';
+  $('newAnswer').textContent=a?demo.responses[i][1]:'';
+  $('why').textContent=a?'预设疑点为「'+terms[demo.harness.comparison.revised.details[i].expected]+'」。'+(a.match?'第二轮与预设一致。':'第二轮仍漏掉统计，需复核两栏。'):'';
+  $('human').textContent=a&&c.id===demo.manual.id?'参赛者核对原始快照 · 列表北辰，统计海棠。第 13 行是返回，第 14 行才写入。':'';
+  $('focus').textContent=a?.model?(a.model.valid?'本机 Spark 归类 · '+terms[a.model.focus]+(a.model.source==='host-copy'?'　原话由程序保留':a.model.quote?'　「'+a.model.quote+'」':'')+(a.match?'':'　与参考不符，转人工'):'Spark 输出未通过核对 · '+a.model.reason):'仅依据日志回放，未对这条原话运行模型。';
+  $('nextStep').textContent=sim?'模拟把 '+events.filter((e,j)=>e.op!==c.events[j].op).length+' 次过期写入改为丢弃。修复效果仍需在实际页面验证。':a?.action||(r.verdict==='HOLD'?'请补齐事件记录。':'点击行号检查当时的界面。');
+  $('note').textContent=r.verdict==='HOLD'?'应先检查第 '+r.at+' 行附近的记录。下方回放只显示可解析的过程。':'最终写入在第 '+r.evidence.join('、')+' 行。点击行号跳转，深色行号标出最后一次写入。';
+  $('slider').max=r.frames.length;
+  $('log').replaceChildren(...r.frames.map((f,j)=>{
+    const key=r.evidence.includes(f.n),tr=el('tr'),td=el('td'),btn=el('button',String(f.n).padStart(2,'0'));
+    btn.onclick=()=>{stop();seek(j+1)};td.append(btn);tr.append(td);
+    const item=f.item,who=item||{id:f.cur,q:f.q};
+    const action=f.op==='apply'?(item.id===f.cur?'写入当前批次':'写入旧批次'):f.op==='drop'?(sim&&c.events[j].op==='apply'?'模拟丢弃':'没有写入'):f.op==='arrive'?'等待处理':f.op==='snapshot'?'核对来源':'—';
+    for(const str of [verbs[f.op],item?terms[item.lane]+' · '+item.req:'—',who.id?'#'+who.id+' '+who.q:'—',action])tr.append(el('td',str));
+    tr.className=key?'key':'';return tr;
+  }));
+  seek(r.frames.length);
+}
+function seek(to){
+  pos=Math.max(0,Math.min(+to,r.frames.length));const f=r.frames[pos-1];
+  $('slider').value=pos;$('where').textContent=pos+' / '+r.frames.length;$('back').disabled=!pos;$('forward').disabled=pos===r.frames.length;$('play').disabled=!r.frames.length;
+  $('goal').textContent=f?'当前查询 #'+f.cur+'　'+f.q:'等待首次查询';
+  for(const k of ['rows','stats']){
+    const panel=$(k),q=f?.[k];panel.className='lane '+(!q||r.verdict==='HOLD'?'wait':q.id===f.cur?'':'old');
+    panel.replaceChildren(el('h3',k==='rows'?'订单列表':'顶部统计'),el('b',q?'#'+q.id+'　'+q.q:'尚未写入'),el('small',q?'请求 '+q.req+'　返回 L'+q.arrive+' → 写入 L'+q.apply:'等待写入记录'));
+  }
+  const lines=Array.from($('log').children);
+  lines.forEach((tr,j)=>{tr.className=(r.evidence.includes(j+1)?'key ':'')+(j+1===pos?'active':j+1>pos?'future':'')});
+  const active=lines[pos-1],area=$('scroller');
+  if(active)area.scrollTop=active.offsetTop-lines[0].offsetTop-area.clientHeight/2+30;
+  else area.scrollTop=0;
+  if(pos===r.frames.length)stop();
+}
+function loadCases(t,m){
+  tested(t);mode=m;cases=t;$('msg').textContent='';
+  $('setName').textContent=mode==='demo'?'虚构工单':mode==='extra'?'交错回调反例':'本地工单';$('count').textContent=cases.length+' 条';
+  buttons=cases.map((c,i)=>{
+    const btn=el('button'),v=replay(c.events).verdict,line=el('span','','row');
+    line.append(el('span',c.id,'number'),el('span',labels[v],'tag push '+v));
+    btn.append(line,el('b',mode==='demo'?briefs[i]:mode==='extra'?'先返回，后写入':c.ticket.slice(0,16)));
+    btn.onclick=()=>choose(i);return btn;
+  });
+  $('nav').replaceChildren(...buttons);choose(0);
+}
+$('play').onclick=()=>{if(timer){stop();return}if(pos===r.frames.length)seek(0);$('play').textContent='暂停';timer=setInterval(()=>seek(pos+1),650)};
+$('back').onclick=()=>{stop();seek(pos-1)};$('forward').onclick=()=>{stop();seek(pos+1)};
+$('slider').oninput=()=>{stop();seek($('slider').value)};
+$('sim').onclick=()=>choose(idx,!sim);
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2097152)throw Error('文件超过 2 MiB。');loadCases(JSON.parse(await f.text()),'file')}catch{$('msg').textContent='导入失败。请检查文件大小、字段、编码及编号。原数据已保留。'}finally{e.target.value=''}};
+$('reset').onclick=()=>loadCases(demo.cases,'demo');
+$('counter').onclick=()=>{loadCases([demo.counter],'extra');$('heading').scrollIntoView({block:'center'})};
+$('save').onclick=()=>{
+  const c=cases[idx],obj={id:c.id,ticket:c.ticket,mode:sim?'counterfactual':'recorded',source:c.events,events,verdict:r.verdict,evidence:r.evidence,reason:r.reason,model:mode==='demo'?demo.review[idx].model:null};
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download='review-'+(idx+1)+(sim?'-simulation':'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('numbers').textContent='在 '+demo.audit.groups.interleaved.cases.toLocaleString('en-US')+' 种合法的返回与写入交错顺序中，按最后返回判断是否过期会错 '+demo.audit.arrivalVerdictDiff+' 次。只统计设定内的全部排列，不能推算实际事故率。';
+$('footer').textContent='内置样例 · '+demo.audit.crossCheck.verified.toLocaleString('en-US')+' 条合成记录经 JavaScript 与 Python 独立核对。'+(demo.harness.spark?'六条工单使用本地 Spark-X2.6-1.7B 提取疑点。':'内置样例尚未运行语言模型。')+'导入文件只在当前浏览器中由 JavaScript 计算。';
+if(demo.harness.comparison){
+  const h=demo.harness.comparison;
+  $('numbers').textContent+=' 首轮栏目归类命中 '+h.baseline.correct+'/6，改为单选后命中 '+h.revised.correct+'/6，另测新工单命中 '+h.holdout.correct+'/8。所有工单均为虚构样例。';
+}
+loadCases(demo.cases,'demo');
+</script></body></html>

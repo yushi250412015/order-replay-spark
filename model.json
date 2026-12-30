@@ -1,0 +1,265 @@
+{
+  "modelRepo": "XHToken/Spark-X2.6-1.7B-GGUF",
+  "fileRevision": "d975b0a516dc8246432468178e28bc32d1ba52dc",
+  "source": "ModelScope",
+  "GGUF": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+  "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+  "runner": {
+    "version": "0.40.26"
+  },
+  "manifest": "60b7b3ae50562ae9124a86447af7b34b0762afc1b980f40065cacf8d412767de",
+  "config": {
+    "model": "trace-spark-x26:1.7b-q4km",
+    "format": {
+      "type": "object",
+      "properties": {
+        "异常栏目": {
+          "type": "string",
+          "enum": [
+            "列表",
+            "统计",
+            "两者",
+            "不明"
+          ]
+        }
+      },
+      "required": [
+        "异常栏目"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "temperature": 0,
+      "seed": 42
+    },
+    "stream": false,
+    "keep_alive": "3m",
+    "think": false
+  },
+  "system": "你是订单客服。问题是：用户怀疑哪部分出了问题？只选用户觉得异常或不确定的部分，用户说正常的部分必须排除。\n分类规则\n列表：订单行、表格、明细或列表有问题。\n统计：合计、顶部数字、总数或汇总卡有问题。\n两者：用户同时质疑列表和统计。\n不明：无法定位到任何具体栏目。\n例如「汇总是对的，明细却重复了」选列表。「订单行没毛病，计数怎么还没变」选统计。「合计和明细全错了」选两者。「这个页面有点怪」选不明。\n只输出 JSON，字段为“异常栏目”。",
+  "responses": [
+    {
+      "id": "R01",
+      "ticket": "我先查北辰，紧接着搜海棠。上面的统计已经是海棠，下面的列表却又跳回了北辰。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 99336,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:20.8813997Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 99311810300,
+      "load_duration": 54287618500,
+      "prompt_eval_count": 174,
+      "eval_count": 13,
+      "eval_duration": 1406517000
+    },
+    {
+      "id": "R02",
+      "ticket": "先找北辰，再改查海棠。旧请求最后才回来，我担心列表被覆盖了，能帮忙看一下吗？",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 150,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.0459413Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 134794100,
+      "load_duration": 9928200,
+      "prompt_eval_count": 179,
+      "eval_count": 13,
+      "eval_duration": 77282000
+    },
+    {
+      "id": "R03",
+      "ticket": "从北辰切到海棠后，最后返回的似乎还是上次的记录，没看到列表究竟有没有刷新。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 144,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.1893923Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 122410700,
+      "load_duration": 10221400,
+      "prompt_eval_count": 176,
+      "eval_count": 13,
+      "eval_duration": 68510000
+    },
+    {
+      "id": "R04",
+      "ticket": "两次搜的都是海棠。第二次刷新后上面的总数像是旧的，下面的明细正常。",
+      "raw": "{\n  \"异常栏目\": \"统计\"\n}",
+      "wall_ms": 156,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.3458732Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 140018400,
+      "load_duration": 7344900,
+      "prompt_eval_count": 169,
+      "eval_count": 18,
+      "eval_duration": 94073000
+    },
+    {
+      "id": "R05",
+      "ticket": "我飞快地搜了北辰、海棠、青松。表格和顶部总数看起来很一致，都像是海棠的数据。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 161,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.5067554Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 146007700,
+      "load_duration": 7622500,
+      "prompt_eval_count": 178,
+      "eval_count": 13,
+      "eval_duration": 99356000
+    },
+    {
+      "id": "R06",
+      "ticket": "这页刚才好像不太对，记不清搜的内容了。",
+      "raw": "{\"异常栏目\": \"不明\"}",
+      "wall_ms": 138,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.6443777Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 114120500,
+      "load_duration": 7479000,
+      "prompt_eval_count": 165,
+      "eval_count": 13,
+      "eval_duration": 65522000
+    }
+  ],
+  "mode": "class_only",
+  "memory": [
+    {
+      "name": "trace-spark-x26:1.7b-q4km",
+      "size": 1327151185,
+      "size_vram": 1327151185,
+      "context_length": 2048
+    }
+  ],
+  "holdout": [
+    {
+      "id": "T01",
+      "ticket": "合计数字没问题，可订单表格里还是昨天那一批。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 174,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.8186993Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 148919600,
+      "load_duration": 7315700,
+      "prompt_eval_count": 165,
+      "eval_count": 13,
+      "eval_duration": 96682000
+    },
+    {
+      "id": "T02",
+      "ticket": "换条件后我看订单行都更新了，就顶部的统计金额一动不动。",
+      "raw": "{\n  \"异常栏目\": \"统计\"\n}",
+      "wall_ms": 156,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:21.9745082Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 136357600,
+      "load_duration": 6551100,
+      "prompt_eval_count": 170,
+      "eval_count": 18,
+      "eval_duration": 91697000
+    },
+    {
+      "id": "T03",
+      "ticket": "刚才查订单的时候闪了一下，没留意具体是什么变了。",
+      "raw": "{\"异常栏目\": \"不明\"}",
+      "wall_ms": 137,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.1118992Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 119976100,
+      "load_duration": 7326100,
+      "prompt_eval_count": 165,
+      "eval_count": 13,
+      "eval_duration": 76655000
+    },
+    {
+      "id": "T04",
+      "ticket": "列表中多出了取消单，顶部总数也把取消单算进来了。",
+      "raw": "{\n  \"异常栏目\": \"列表\"\n}",
+      "wall_ms": 177,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.2891197Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 157776500,
+      "load_duration": 6479600,
+      "prompt_eval_count": 169,
+      "eval_count": 18,
+      "eval_duration": 114085000
+    },
+    {
+      "id": "T05",
+      "ticket": "筛选退款后统计卡写着零笔，怎么可能？",
+      "raw": "{\"异常栏目\": \"统计\"}",
+      "wall_ms": 132,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.4211084Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 118800400,
+      "load_duration": 6969900,
+      "prompt_eval_count": 163,
+      "eval_count": 13,
+      "eval_duration": 76543000
+    },
+    {
+      "id": "T06",
+      "ticket": "订单明细每次滚动都会重复出现第一条。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 141,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.5611684Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 119517700,
+      "load_duration": 6955900,
+      "prompt_eval_count": 161,
+      "eval_count": 13,
+      "eval_duration": 77634000
+    },
+    {
+      "id": "T07",
+      "ticket": "金额小计不对，订单明细也少了一行。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 165,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.7268688Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 146503500,
+      "load_duration": 6819600,
+      "prompt_eval_count": 164,
+      "eval_count": 13,
+      "eval_duration": 102880000
+    },
+    {
+      "id": "T08",
+      "ticket": "能帮忙看看订单页面吗？我还没弄清问题出在哪。",
+      "raw": "{\"异常栏目\": \"列表\"}",
+      "wall_ms": 163,
+      "model": "trace-spark-x26:1.7b-q4km",
+      "created_at": "2026-12-30T05:07:22.8904562Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 141787400,
+      "load_duration": 7596200,
+      "prompt_eval_count": 166,
+      "eval_count": 13,
+      "eval_duration": 85033000
+    }
+  ]
+}
